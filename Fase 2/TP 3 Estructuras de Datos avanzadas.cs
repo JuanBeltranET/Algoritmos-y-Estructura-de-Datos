@@ -50,33 +50,78 @@ class GestionInventario
 
         return -1;
     }
-
+    
+    
     public static void BuscarPorTitulo()
     {
-        Console.Write("\nIngrese el titulo: ");
-        string titulo = Console.ReadLine();
+        Console.WriteLine("\n1. Buscar por ID");
+        Console.WriteLine("2. Buscar por titulo");
+        Console.Write("Seleccione: ");
 
-        bool encontrado = false;
+        int opcion;
 
-        for (int i = 0; i < cantidadVideojuegos; i++)
+        if (!int.TryParse(Console.ReadLine(), out opcion))
         {
-            if (videojuegos[i].titulo.ToLower() == titulo.ToLower())
-            {
-                Console.WriteLine("Videojuego encontrado:");
-                Console.WriteLine("ID: " + videojuegos[i].id);
-                Console.WriteLine("Titulo: " + videojuegos[i].titulo);
-                Console.WriteLine("Precio: $" + videojuegos[i].precio);
-                Console.WriteLine("Stock: " + videojuegos[i].stock);
+            Console.WriteLine("Opcion incorrecta.");
+            return;
+        }
 
-                encontrado = true;
+        if (opcion == 1)
+        {
+            int id;
+
+            Console.Write("Ingrese el ID: ");
+
+            if (!int.TryParse(Console.ReadLine(), out id))
+            {
+                Console.WriteLine("ID incorrecto.");
+                return;
+            }
+
+            int posicion = BuscarVideojuego(id);
+
+            if (posicion != -1)
+            {
+            Console.WriteLine("Encontrado: " + videojuegos[posicion].titulo);
+            Console.WriteLine("Precio: $" + videojuegos[posicion].precio);
+            Console.WriteLine("Stock: " + videojuegos[posicion].stock);
+            }
+            else
+            {
+            Console.WriteLine("Videojuego inexistente.");
             }
         }
-
-        if (!encontrado)
+        else if (opcion == 2)
         {
-            Console.WriteLine("No se encontro el videojuego.");
+            Console.Write("Ingrese el titulo: ");
+            string titulo = Console.ReadLine();
+
+            bool encontrado = false;
+
+            for (int i = 0; i < cantidadVideojuegos; i++)
+            {
+                if (videojuegos[i].titulo.ToLower() == titulo.ToLower())
+                {
+                    Console.WriteLine("Encontrado: " + videojuegos[i].titulo);
+                    Console.WriteLine("ID: " + videojuegos[i].id);
+                    Console.WriteLine("Precio: $" + videojuegos[i].precio);
+                    Console.WriteLine("Stock: " + videojuegos[i].stock);
+
+                    encontrado = true;
+                }
+            }
+
+            if (!encontrado)
+            {
+                Console.WriteLine("Videojuego inexistente.");
+            }
+        }
+        else
+        {
+            Console.WriteLine("Opcion incorrecta.");
         }
     }
+
 }
 
 class GestionGondolas
