@@ -1,8 +1,0 @@
-Explicación del diagrama
-1. Inicio: comienza el programa.
-2. Cargar videojuegos: se cargan los productos iniciales en el array.
-3. Mostrar menú: aparecen las opciones disponibles.
-4. Ingresar opción: el usuario selecciona una opción.
-5. Decisión: se ejecuta la operación correspondiente.
-6. Volver al menú: después de ejecutar una operación, se muestra nuevamente el menú.
-7. Salir: cuando el usuario ingresa 0, termina el programa.
